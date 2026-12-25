@@ -91,6 +91,9 @@ object Natives {
      *  negative : error
      */
     external fun isSelinuxHideEnabled(): Boolean
+
+    /** Pro anti-wipe kernel guard: true only if Pro kernel module installed and feature on. */
+    external fun isAntiWipeEnabled(): Boolean
     external fun setSelinuxHideEnabled(enabled: Boolean): Int
 
     /**

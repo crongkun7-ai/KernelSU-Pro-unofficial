@@ -196,13 +196,12 @@ internal fun InstallScreenMaterial(
                     )
                 }
             }
-            Button(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
+            me.weishu.kernelsu.pro.ProGradientButton(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                text = stringResource(R.string.install_next),
                 enabled = uiState.installMethod != null,
                 onClick = actions.onNext
-            ) { Text(stringResource(R.string.install_next)) }
+            )
         }
     }
 }

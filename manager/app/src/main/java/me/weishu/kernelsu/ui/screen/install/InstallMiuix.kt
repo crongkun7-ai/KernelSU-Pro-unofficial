@@ -275,13 +275,10 @@ internal fun InstallScreenMiuix(
                             }
                         }
                     }
-                    TextButton(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 12.dp),
+                    me.weishu.kernelsu.pro.ProGradientButton(
+                        modifier = Modifier.padding(top = 12.dp),
                         text = stringResource(id = R.string.install_next),
                         enabled = uiState.installMethod != null,
-                        colors = ButtonDefaults.textButtonColorsPrimary(),
                         onClick = actions.onNext
                     )
                     Spacer(

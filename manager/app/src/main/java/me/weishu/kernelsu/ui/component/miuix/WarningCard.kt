@@ -61,13 +61,13 @@ private fun WarningLevel.containerColor(): Color = when {
     }
 
     isInDarkTheme() -> when (this) {
-        WarningLevel.Error -> Color(0xFF310808)
-        WarningLevel.Notice -> Color(0xFF3E2F1B)
+        WarningLevel.Error -> Color(0xB34A1420)
+        WarningLevel.Notice -> Color(0xB34A2A8F)
     }
 
     else -> when (this) {
-        WarningLevel.Error -> Color(0xFFF8E2E2)
-        WarningLevel.Notice -> Color(0xFFFFF0DB)
+        WarningLevel.Error -> Color(0xB34A1420)
+        WarningLevel.Notice -> Color(0xB34A2A8F)
     }
 }
 

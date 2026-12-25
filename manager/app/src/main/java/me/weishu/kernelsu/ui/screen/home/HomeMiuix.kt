@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.sp
 import me.weishu.kernelsu.KernelVersion
 import me.weishu.kernelsu.Natives
 import me.weishu.kernelsu.pro.ProHomeCards
+import me.weishu.kernelsu.pro.proLiquidGlass
 import me.weishu.kernelsu.R
 import me.weishu.kernelsu.ui.component.WarningLevel
 import me.weishu.kernelsu.ui.component.bottombar.LocalRailCenterObstructionStart
@@ -103,6 +104,7 @@ fun HomePagerMiuix(
     val enableBlur = LocalEnableBlur.current
     val backdrop = rememberBlurBackdrop(enableBlur)
     Scaffold(
+        containerColor = Color.Transparent,
         topBar = {
             TopBar(
                 scrollBehavior = scrollBehavior,
@@ -170,11 +172,11 @@ fun HomePagerMiuix(
                             state = state,
                             actions = actions,
                         )
-                        ProHomeCards()
                         InfoCard(
                             systemInfo = state.systemInfo,
                             modifier = Modifier.fillMaxWidth(),
                         )
+                        ProHomeCards(kernelInstalled = state.ksuVersion != null)
                         SupportLinks(
                             onOpenUrl = actions.onOpenUrl,
                             modifier = Modifier.fillMaxWidth(),
@@ -277,14 +279,10 @@ private fun StatusCard(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Card(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().proLiquidGlass(),
                         colors = CardDefaults.defaultColors(
-                            color = when {
-                                isDynamicColor -> colorScheme.secondaryContainerVariant
-                                isInDarkTheme() -> Color(0xFF1A3825)
-                                else -> Color(0xFFDFFAE4)
-                            },
-                            contentColor = if (isDynamicColor) colorScheme.onSecondaryContainerVariant else colorScheme.onSurfaceContainer,
+                            color = Color.Transparent,
+                            contentColor = Color.White,
                         ),
                         onClick = {
                             if (!state.isLateLoadMode) {
@@ -298,11 +296,11 @@ private fun StatusCard(
                             Box(
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .offset(27.dp, 31.dp),
+                                    .offset((-14).dp, (-12).dp),
                                 contentAlignment = Alignment.BottomEnd
                             ) {
                                 Icon(
-                                    modifier = Modifier.size(110.dp),
+                                    modifier = Modifier.size(34.dp),
                                     imageVector = Icons.Rounded.CheckCircleOutline,
                                     tint = if (isDynamicColor) {
                                         colorScheme.primary.copy(alpha = 0.8f)
@@ -380,6 +378,10 @@ private fun StatusCard(
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Card(
                         modifier = Modifier.weight(1f),
+                        colors = CardDefaults.defaultColors(
+                            color = Color(0xB34A4A52),
+                            contentColor = Color.White,
+                        ),
                         onClick = {
                             if (!state.isLateLoadMode) {
                                 actions.onInstallClick()
@@ -455,7 +457,7 @@ private fun SupportLinks(
 ) {
     val learnMoreUrl = stringResource(R.string.home_learn_kernelsu_url)
 
-    Card(modifier = modifier) {
+    Card(modifier = modifier.proLiquidGlass(), colors = CardDefaults.defaultColors(color = Color.Transparent, contentColor = Color.White)) {
         ArrowPreference(
             title = stringResource(R.string.home_support_title),
             summary = stringResource(R.string.home_support_content),
@@ -546,7 +548,7 @@ private fun InfoCard(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Card(modifier = Modifier.fillMaxWidth()) {
+        Card(modifier = Modifier.fillMaxWidth().proLiquidGlass(), colors = CardDefaults.defaultColors(color = Color.Transparent, contentColor = Color.White)) {
             Column(modifier = Modifier.padding(16.dp)) {
                 InfoText(
                     icon = MiuixIcons.Symbol.Tags.toImageVector(weight = SymbolWeights.Medium),
@@ -571,7 +573,7 @@ private fun InfoCard(
                 )
             }
         }
-        Card(modifier = Modifier.fillMaxWidth()) {
+        Card(modifier = Modifier.fillMaxWidth().proLiquidGlass(), colors = CardDefaults.defaultColors(color = Color.Transparent, contentColor = Color.White)) {
             Column(modifier = Modifier.padding(16.dp)) {
                 InfoText(
                     icon = MiuixIcons.Symbol.Security2.toImageVector(weight = SymbolWeights.Medium),

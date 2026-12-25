@@ -296,6 +296,42 @@ pub fn set_feature(feature_id: u32, value: u64) -> Result<()> {
     Ok(())
 }
 
+/// KernelSU Pro anti-wipe: push a temporary whitelist grant (manager only
+/// in kernel; ksud calls it on behalf of the manager flow).
+#[allow(dead_code)]
+pub fn anti_wipe_set_whitelist(uid: u32, comm: &str, path_prefix: &str, timeout_sec: u32) -> Result<()> {
+    let mut cmd = ksu_uapi::ksu_anti_wipe_whitelist_cmd {
+        uid,
+        timeout_sec,
+        remove: 0,
+        reserved: [0; 3],
+        comm: [0; 16],
+        path_prefix: [0; 128],
+    };
+    for (dst, src) in cmd.comm.iter_mut().zip(comm.bytes()) {
+        *dst = src as i8;
+    }
+    for (dst, src) in cmd.path_prefix.iter_mut().zip(path_prefix.bytes()) {
+        *dst = src as i8;
+    }
+    ksuctl(ksu_uapi::KSU_IOCTL_ANTI_WIPE_WHITELIST, &raw mut cmd)?;
+    Ok(())
+}
+
+/// KernelSU Pro anti-wipe: fetch blocked-operation audit events.
+#[allow(dead_code)]
+pub fn anti_wipe_get_log() -> Result<Vec<ksu_uapi::ksu_anti_wipe_event>> {
+    let mut events = vec![ksu_uapi::ksu_anti_wipe_event::default(); 64];
+    let mut cmd = ksu_uapi::ksu_anti_wipe_get_log_cmd {
+        events: events.as_mut_ptr() as u64,
+        count: 0,
+        reserved: 0,
+    };
+    ksuctl(ksu_uapi::KSU_IOCTL_ANTI_WIPE_GET_LOG, &raw mut cmd)?;
+    events.truncate(cmd.count as usize);
+    Ok(events)
+}
+
 pub fn get_wrapped_fd(fd: RawFd) -> Result<RawFd> {
     let mut cmd = ksu_uapi::ksu_get_wrapper_fd_cmd {
         fd: fd as u32,

@@ -1,23 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- KernelSU Pro 图标单色层（主题图标）：黑盾环 + 四角星，系统自动染色。
-     放置路径：manager/app/src/main/res/drawable/ic_launcher_monochrome.xml（替换上游同名文件） -->
+<!-- KernelSU Pro 图标 v3 单色层：四碎片拼盾细缝，系统自动染色 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-
-    <!-- 盾环：外盾挖掉内盾（evenOdd） -->
-    <path
-        android:fillColor="#000000"
-        android:fillType="evenOdd"
-        android:pathData="M34,32 Q54,37.2 74,32 C74,55.04 66.4,69.44 54,80 C41.6,69.44 34,55.04 34,32 Z
-                          M38.4,36.4 Q54,40.8 69.6,36.4 C69.6,54.74 63.67,66.2 54,74.6 C44.33,66.2 38.4,54.74 38.4,36.4 Z" />
-
-    <!-- 四角星，星核挖空 -->
-    <path
-        android:fillColor="#000000"
-        android:fillType="evenOdd"
-        android:pathData="M54,42.5 Q54.62,54.38 66.5,55 Q54.62,55.62 54,67.5 Q53.38,55.62 41.5,55 Q53.38,54.38 54,42.5 Z
-                          M53,55 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0 Z" />
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#000000" android:pathData="M34,31 Q44,34.2 53.1,35.2 L53.1,54.1 L34.6,54.1 C34.1,46.5 34,38.5 34,31 Z" />
+    <path android:fillColor="#000000" android:pathData="M74,31 Q64,34.2 54.9,35.2 L54.9,54.1 L73.4,54.1 C73.9,46.5 74,38.5 74,31 Z" />
+    <path android:fillColor="#000000" android:pathData="M34.8,55.9 L53.1,55.9 L53.1,79 C45.5,73.5 38.5,66 34.8,55.9 Z" />
+    <path android:fillColor="#000000" android:pathData="M73.2,55.9 L54.9,55.9 L54.9,79 C62.5,73.5 69.5,66 73.2,55.9 Z" />
 </vector>

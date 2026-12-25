@@ -1,89 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- KernelSU Pro 图标前景层：白盾 + 四角星（平面3D：分层投影 + 内高光）。
-     放置路径：manager/app/src/main/res/drawable/ic_launcher_foreground.xml（替换上游同名文件）
-     盾牌主体 x=34..74, y=32..80，全部在直径 66dp 安全圆内。 -->
+<!-- KernelSU Pro 图标 v3：四碎片拼盾，单色扁平，细缝，一块紫色点缀（去渐变去光星） -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-
-    <!-- 分层投影（vector 无模糊，用两层错位半透明剪影近似 PNG 版） -->
-    <group android:translateY="2.4">
-        <path
-            android:fillColor="#1A0C42"
-            android:fillAlpha="0.28"
-            android:pathData="M34,32 Q54,37.2 74,32 C74,55.04 66.4,69.44 54,80 C41.6,69.44 34,55.04 34,32 Z" />
-    </group>
-    <group android:translateY="1.1">
-        <path
-            android:fillColor="#1A0C42"
-            android:fillAlpha="0.45"
-            android:pathData="M34,32 Q54,37.2 74,32 C74,55.04 66.4,69.44 54,80 C41.6,69.44 34,55.04 34,32 Z" />
-    </group>
-
-    <!-- 白色盾身：上白下淡紫微渐变 -->
-    <path android:pathData="M34,32 Q54,37.2 74,32 C74,55.04 66.4,69.44 54,80 C41.6,69.44 34,55.04 34,32 Z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:type="linear"
-                android:startX="54"
-                android:startY="32"
-                android:endX="54"
-                android:endY="80">
-                <item android:offset="0" android:color="#FFFFFF" />
-                <item android:offset="1" android:color="#E2DCFF" />
-            </gradient>
-        </aapt:attr>
-    </path>
-
-    <!-- 内层盾面：深一档紫蓝渐变 -->
-    <path android:pathData="M38.4,36.4 Q54,40.8 69.6,36.4 C69.6,54.74 63.67,66.2 54,74.6 C44.33,66.2 38.4,54.74 38.4,36.4 Z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:type="linear"
-                android:startX="38"
-                android:startY="36"
-                android:endX="70"
-                android:endY="75">
-                <item android:offset="0" android:color="#6D48DE" />
-                <item android:offset="0.55" android:color="#4F46D8" />
-                <item android:offset="1" android:color="#2563EB" />
-            </gradient>
-        </aapt:attr>
-    </path>
-
-    <!-- 内高光：左上柔白光斑，裁进内层 -->
-    <group>
-        <clip-path android:pathData="M38.4,36.4 Q54,40.8 69.6,36.4 C69.6,54.74 63.67,66.2 54,74.6 C44.33,66.2 38.4,54.74 38.4,36.4 Z" />
-        <path android:pathData="M66,42 a20,20 0 1,0 0.1,0 Z">
-            <aapt:attr name="android:fillColor">
-                <gradient
-                    android:type="radial"
-                    android:centerX="46"
-                    android:centerY="42"
-                    android:gradientRadius="20">
-                    <item android:offset="0" android:color="#59FFFFFF" />
-                    <item android:offset="1" android:color="#00FFFFFF" />
-                </gradient>
-            </aapt:attr>
-        </path>
-    </group>
-
-    <!-- 星星投影 -->
-    <group android:translateY="0.7">
-        <path
-            android:fillColor="#180A46"
-            android:fillAlpha="0.5"
-            android:pathData="M54,42.5 Q54.62,54.38 66.5,55 Q54.62,55.62 54,67.5 Q53.38,55.62 41.5,55 Q53.38,54.38 54,42.5 Z" />
-    </group>
-
-    <!-- 白色四角星 + 蓝色星核 -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M54,42.5 Q54.62,54.38 66.5,55 Q54.62,55.62 54,67.5 Q53.38,55.62 41.5,55 Q53.38,54.38 54,42.5 Z" />
-    <path
-        android:fillColor="#6096FA"
-        android:pathData="M52.3,55 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0 Z" />
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#C5B3F0" android:pathData="M34,31 Q44,34.2 53.1,35.2 L53.1,54.1 L34.6,54.1 C34.1,46.5 34,38.5 34,31 Z" />
+    <path android:fillColor="#A794D6" android:pathData="M74,31 Q64,34.2 54.9,35.2 L54.9,54.1 L73.4,54.1 C73.9,46.5 74,38.5 74,31 Z" />
+    <path android:fillColor="#7E63C9" android:pathData="M34.8,55.9 L53.1,55.9 L53.1,79 C45.5,73.5 38.5,66 34.8,55.9 Z" />
+    <path android:fillColor="#7C4DFF" android:pathData="M73.2,55.9 L54.9,55.9 L54.9,79 C62.5,73.5 69.5,66 73.2,55.9 Z" />
+    <path android:fillColor="#7C4DFF" android:pathData="M54,53.4 L55.6,55 L54,56.6 L52.4,55 Z" />
 </vector>

@@ -45,7 +45,7 @@ sealed interface Route : NavKey, Parcelable {
 
     @Parcelize
     @Serializable
-    data object Pro : Route
+    data class Pro(val section: String = "inspect") : Route
 
     @Parcelize
     @Serializable

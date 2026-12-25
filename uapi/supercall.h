@@ -222,6 +222,39 @@ static const __u8 KSU_UMOUNT_WIPE = 0; /* ignore everything and wipe list */
 static const __u8 KSU_UMOUNT_ADD = 1; /* add entry (path + flags) */
 static const __u8 KSU_UMOUNT_DEL = 2; /* delete entry, strcmp */
 
+
+/* KernelSU Pro anti-wipe kernel guard (experimental, not device-tested). */
+static const __u32 KSU_AW_OP_UNLINK = 1;
+static const __u32 KSU_AW_OP_RMDIR = 2;
+static const __u32 KSU_AW_OP_RENAME = 3;
+static const __u32 KSU_AW_OP_TRUNCATE = 4;
+static const __u32 KSU_AW_OP_BLKDEV_WRITE = 5;
+static const __u32 KSU_AW_OP_BLKDEV_ERASE = 6;
+
+struct ksu_anti_wipe_whitelist_cmd {
+    __u32 uid; /* Input: caller UID the grant applies to */
+    __u32 timeout_sec; /* Input: temporary grant lifetime, 0 = default 600, cap 3600 */
+    __u8 remove; /* Input: 1 = remove matching entry instead of adding */
+    __u8 reserved[3];
+    char comm[16]; /* Input: process name match, empty = any */
+    char path_prefix[128]; /* Input: protected path prefix, e.g. /system/app */
+};
+
+struct ksu_anti_wipe_event {
+    __u64 time_sec; /* boottime seconds */
+    __u32 uid;
+    __s32 pid;
+    __u32 op; /* KSU_AW_OP_* */
+    char comm[16];
+    char path[128];
+};
+
+struct ksu_anti_wipe_get_log_cmd {
+    __aligned_u64 events; /* Input: pointer to ksu_anti_wipe_event array (64) */
+    __u32 count; /* Output: number of events copied */
+    __u32 reserved;
+};
+
 /* IOCTL command definitions */
 static const __u32 KSU_IOCTL_GRANT_ROOT = _IOC(_IOC_NONE, 'K', 1, 0);
 static const __u32 KSU_IOCTL_GET_INFO = _IOR('K', 2, struct ksu_get_info_cmd);
@@ -254,5 +287,7 @@ static const __u32 KSU_IOCTL_LOOKUP_SYMBOLS = _IOW('K', 22, struct ksu_lookup_sy
 static const __u32 KSU_IOCTL_CHECK_FASTBOOTD = _IOC(_IOC_READ, 'K', 23, 0);
 static const __u32 KSU_IOCTL_GET_UID_POLICY_SNAPSHOT = _IOWR('K', 24, struct ksu_get_uid_policy_snapshot_cmd);
 static const __u32 KSU_IOCTL_GET_UID_POLICY_EVENT_FD = _IOW('K', 25, struct ksu_get_uid_policy_event_fd_cmd);
+static const __u32 KSU_IOCTL_ANTI_WIPE_WHITELIST = _IOW('K', 26, struct ksu_anti_wipe_whitelist_cmd);
+static const __u32 KSU_IOCTL_ANTI_WIPE_GET_LOG = _IOWR('K', 27, struct ksu_anti_wipe_get_log_cmd);
 
 #endif

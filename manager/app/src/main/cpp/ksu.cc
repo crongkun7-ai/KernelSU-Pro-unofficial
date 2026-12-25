@@ -249,3 +249,16 @@ bool is_selinux_hide_enabled() {
     }
     return value != 0;
 }
+
+bool is_anti_wipe_enabled() {
+    uint64_t value = 0;
+    bool supported = false;
+    // KSU_FEATURE_ANTI_WIPE = 7 (uapi/feature.h, Pro kernel only)
+    if (!get_feature(7, &value, &supported)) {
+        return false;
+    }
+    if (!supported) {
+        return false;
+    }
+    return value != 0;
+}

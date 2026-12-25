@@ -53,7 +53,9 @@ fun ChooseKmiDialogMiuix(
         backdrop = LocalPageBackdrop.current,
         show = show,
         title = stringResource(R.string.select_kmi),
-        summary = stringResource(R.string.current_kmi, currentKmi.let { it.ifBlank { "Unknown" } }),
+        summary = if (currentKmi.isBlank())
+            "当前设备内核不在支持清单里（识别不到 KMI）。不要强行选一个安装，选错可能开不了机。先确认机型和内核版本，或等支持后再装。"
+        else stringResource(R.string.current_kmi, currentKmi),
         onDismissRequest = cancel,
         insideMargin = DpSize(0.dp, 24.dp),
         content = {

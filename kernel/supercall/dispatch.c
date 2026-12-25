@@ -17,6 +17,7 @@
 #include "ksu.h"
 #include "runtime/ksud_boot.h"
 #include "feature/kernel_umount.h"
+#include "feature/anti_wipe.h"
 #include "manager/manager_identity.h"
 #include "selinux/selinux.h"
 #include "infra/file_wrapper.h"
@@ -992,6 +993,18 @@ static const struct ksu_ioctl_cmd_map ksu_ioctl_handlers[] = {
         .cmd = KSU_IOCTL_GET_UID_POLICY_EVENT_FD,
         .name = "GET_UID_POLICY_EVENT_FD",
         .handler = ksu_uid_policy_get_event_fd,
+        .perm_check = manager_or_root
+    },
+    {
+        .cmd = KSU_IOCTL_ANTI_WIPE_WHITELIST,
+        .name = "ANTI_WIPE_WHITELIST",
+        .handler = ksu_anti_wipe_set_whitelist,
+        .perm_check = only_manager
+    },
+    {
+        .cmd = KSU_IOCTL_ANTI_WIPE_GET_LOG,
+        .name = "ANTI_WIPE_GET_LOG",
+        .handler = ksu_anti_wipe_get_log,
         .perm_check = manager_or_root
     },
     {

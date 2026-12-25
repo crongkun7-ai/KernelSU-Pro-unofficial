@@ -1,5 +1,6 @@
 package me.weishu.kernelsu.ui.component.choosekmidialog
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
@@ -39,6 +40,9 @@ fun ChooseKmiDialogMaterial(
     val selectedKmi = remember(currentKmi) { mutableStateOf(currentKmi) }
 
     AlertDialog(
+        containerColor = androidx.compose.ui.graphics.Color(0xE63B1D7A),
+        titleContentColor = androidx.compose.ui.graphics.Color.White,
+        textContentColor = androidx.compose.ui.graphics.Color.White,
         onDismissRequest = {
             onDismissRequest()
             selectedKmi.value = currentKmi
@@ -72,6 +76,14 @@ fun ChooseKmiDialogMaterial(
             )
         },
         text = {
+            Column {
+                if (currentKmi.isBlank()) {
+                    Text(
+                        "当前设备内核不在支持清单里（识别不到 KMI）。不要强行选一个安装，选错可能开不了机。先确认机型和内核版本，或等支持后再装。",
+                        color = androidx.compose.ui.graphics.Color(0xFFFFD54F),
+                        modifier = Modifier.padding(bottom = 12.dp),
+                    )
+                }
             SegmentedColumn(
                 content = supportedKMIs.map { kmi ->
                     {
@@ -84,6 +96,7 @@ fun ChooseKmiDialogMaterial(
                     }
                 }
             )
+            }
         }
     )
 }

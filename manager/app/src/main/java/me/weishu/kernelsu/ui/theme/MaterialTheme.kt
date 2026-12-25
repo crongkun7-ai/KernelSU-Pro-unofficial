@@ -38,7 +38,31 @@ fun MaterialKernelSUTheme(
         }
     }
 
-    val animatedColorScheme = colorScheme.animateAsState()
+    val animatedColorScheme = colorScheme.copy(
+        primary = Color(0xFF7C4DFF),
+        onPrimary = Color.White,
+        primaryContainer = Color(0xCC4A2A8F),
+        onPrimaryContainer = Color.White,
+        secondary = Color(0xFF3D6BFF),
+        onSecondary = Color.White,
+        secondaryContainer = Color(0xD92A1650),
+        onSecondaryContainer = Color.White,
+        tertiaryContainer = Color(0xD92A1650),
+        onTertiaryContainer = Color.White,
+        background = Color.Transparent,
+        onBackground = Color.White,
+        surface = Color.Transparent,
+        onSurface = Color.White,
+        surfaceVariant = Color(0xA64A2A8F),
+        onSurfaceVariant = Color(0xFFD8CCFF),
+        surfaceContainerLowest = Color(0xB32A1650),
+        surfaceContainerLow = Color(0xCC2A1650),
+        surfaceContainer = Color(0xD92A1650),
+        surfaceContainerHigh = Color(0xE62A1650),
+        surfaceContainerHighest = Color(0xF2241047),
+        outline = Color(0x80D1C4E9),
+        outlineVariant = Color(0x40B39DDB),
+    ).animateAsState()
 
     MaterialExpressiveTheme(
         colorScheme = animatedColorScheme,

@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.dp
 import me.weishu.kernelsu.KernelVersion
 import me.weishu.kernelsu.Natives
 import me.weishu.kernelsu.pro.ProHomeCards
+import me.weishu.kernelsu.pro.proLiquidGlass
 import me.weishu.kernelsu.R
 import me.weishu.kernelsu.ui.component.WarningLevel
 import me.weishu.kernelsu.ui.component.dialog.rememberConfirmDialog
@@ -83,6 +84,7 @@ fun HomePagerMaterial(
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
 
     ExpressiveScaffold(
+        containerColor = Color.Transparent,
         topBar = { TopBar(scrollBehavior = scrollBehavior) },
         contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
     ) { innerPadding ->
@@ -134,8 +136,8 @@ fun HomePagerMaterial(
                 state = state,
                 actions = actions,
             )
-            ProHomeCards()
             InfoCard(systemInfo = state.systemInfo)
+            ProHomeCards(kernelInstalled = state.ksuVersion != null)
             SupportLinks(onOpenUrl = actions.onOpenUrl)
             Spacer(
                 Modifier.height(
@@ -202,12 +204,13 @@ private fun StatusCard(
         val ksuActive = state.ksuVersion != null
         val notInstalled = !ksuActive && state.kernelVersion.isGKI()
 
+        // Pro: installed = purple glass, not installed = gray glass
         val containerColor = if (ksuActive) {
-            MaterialTheme.colorScheme.secondaryContainer
+            Color.Transparent
         } else {
-            MaterialTheme.colorScheme.errorContainer
+            Color(0xB34A4A52)
         }
-        val contentColor = MaterialTheme.colorScheme.contentColorFor(containerColor)
+        val contentColor = Color.White
 
         val statusIcon = when {
             ksuActive -> Icons.Rounded.CheckCircle
@@ -255,7 +258,7 @@ private fun StatusCard(
         } else null
 
         Surface(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().then(if (ksuActive) Modifier.proLiquidGlass() else Modifier),
             color = containerColor,
             contentColor = contentColor,
             shape = MaterialTheme.shapes.large,
@@ -268,7 +271,7 @@ private fun StatusCard(
             ListItem(
                 modifier = Modifier,
                 leadingContent = {
-                    Icon(statusIcon, contentDescription = statusTitle)
+                    Icon(statusIcon, contentDescription = statusTitle, tint = if (ksuActive) Color(0xFF36D167) else contentColor)
                 },
                 trailingContent = statusTrailing,
                 overlineContent = null,

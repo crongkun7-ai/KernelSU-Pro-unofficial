@@ -101,6 +101,8 @@ import me.weishu.kernelsu.ui.screen.sulog.SulogScreen
 import me.weishu.kernelsu.ui.screen.superuser.SuperUserPager
 import me.weishu.kernelsu.ui.screen.template.AppProfileTemplateScreen
 import me.weishu.kernelsu.ui.screen.templateeditor.TemplateEditorScreen
+import me.weishu.kernelsu.pro.LocalProBackdrop
+import me.weishu.kernelsu.pro.OpaqueProPage
 import me.weishu.kernelsu.pro.ProBackground
 import me.weishu.kernelsu.pro.ProPrefs
 import me.weishu.kernelsu.pro.ProScreen
@@ -253,27 +255,27 @@ class MainActivity : ComponentActivity() {
                                     else -> navigator.pop()
                                 }
                             }) {
-                            entry<Route.Main>(swipeDismiss = swipeDismiss) { mainScreenEntry(it) }
-                            entry<Route.About>(swipeDismiss = swipeDismiss) { AboutScreen() }
-                            entry<Route.Pro>(swipeDismiss = swipeDismiss) { ProScreen() }
-                            entry<Route.Sulog>(swipeDismiss = swipeDismiss) { key ->
+                            entry<Route.Main>(swipeDismiss = swipeDismiss) { OpaqueProPage { mainScreenEntry(it) } }
+                            entry<Route.About>(swipeDismiss = swipeDismiss) { OpaqueProPage { AboutScreen() } }
+                            entry<Route.Pro>(swipeDismiss = swipeDismiss) { key -> OpaqueProPage { ProScreen(key.section) } }
+                            entry<Route.Sulog>(swipeDismiss = swipeDismiss) { key -> OpaqueProPage {
                                 GlassSearchRoute(active = navigator.current() == key) { SulogScreen() }
-                            }
-                            entry<Route.ColorPalette>(swipeDismiss = swipeDismiss) { ColorPaletteScreen() }
-                            entry<Route.AppProfileTemplate>(swipeDismiss = swipeDismiss) { AppProfileTemplateScreen() }
-                            entry<Route.TemplateEditor>(swipeDismiss = swipeDismiss) { key -> TemplateEditorScreen(key.template, key.readOnly) }
-                            entry<Route.AppProfile>(swipeDismiss = swipeDismiss) { key -> AppProfileScreen(key.uid) }
-                            entry<Route.ModuleRepo>(swipeDismiss = swipeDismiss) { key ->
+                            } }
+                            entry<Route.ColorPalette>(swipeDismiss = swipeDismiss) { OpaqueProPage { ColorPaletteScreen() } }
+                            entry<Route.AppProfileTemplate>(swipeDismiss = swipeDismiss) { OpaqueProPage { AppProfileTemplateScreen() } }
+                            entry<Route.TemplateEditor>(swipeDismiss = swipeDismiss) { key -> OpaqueProPage { TemplateEditorScreen(key.template, key.readOnly) } }
+                            entry<Route.AppProfile>(swipeDismiss = swipeDismiss) { key -> OpaqueProPage { AppProfileScreen(key.uid) } }
+                            entry<Route.ModuleRepo>(swipeDismiss = swipeDismiss) { key -> OpaqueProPage {
                                 GlassSearchRoute(active = navigator.current() == key) { ModuleRepoScreen(moduleViewModel) }
-                            }
-                            entry<Route.ModuleRepoDetail>(swipeDismiss = swipeDismiss) { key ->
+                            } }
+                            entry<Route.ModuleRepoDetail>(swipeDismiss = swipeDismiss) { key -> OpaqueProPage {
                                 ModuleRepoDetailScreen(
                                     key.module,
                                     moduleViewModel
                                 )
-                            }
-                            entry<Route.Install>(swipeDismiss = swipeDismiss) { InstallScreen() }
-                            entry<Route.Flash>(swipeDismiss = if (flashBackEnabled) swipeDismiss else NavSwipeDirection.None) { key ->
+                            } }
+                            entry<Route.Install>(swipeDismiss = swipeDismiss) { OpaqueProPage { InstallScreen() } }
+                            entry<Route.Flash>(swipeDismiss = if (flashBackEnabled) swipeDismiss else NavSwipeDirection.None) { key -> OpaqueProPage {
                                 FlashScreen(
                                     key.flashIt,
                                     onBackEnabledChange = { enabled ->
@@ -284,31 +286,35 @@ class MainActivity : ComponentActivity() {
                                         moduleViewModel.fetchModuleList()
                                     },
                                 )
-                            }
-                            entry<Route.ExecuteModuleAction>(swipeDismiss = swipeDismiss) { key ->
+                            } }
+                            entry<Route.ExecuteModuleAction>(swipeDismiss = swipeDismiss) { key -> OpaqueProPage {
                                 ExecuteModuleActionScreen(
                                     key.moduleId,
                                     key.fromShortcut
                                 )
-                            }
-                            entry<Route.ScriptRun>(swipeDismiss = scriptRunSwipeDismiss) { key ->
+                            } }
+                            entry<Route.ScriptRun>(swipeDismiss = scriptRunSwipeDismiss) { key -> OpaqueProPage {
                                 ScriptRunScreen(
                                     key.arg,
                                     onBackEnabledChange = { enabled ->
                                         if (navigator.current() == key) scriptRunBackEnabled = enabled
                                     },
                                 )
-                            }
-                            entry<Route.Home>(swipeDismiss = swipeDismiss) { mainScreenEntry(it) }
-                            entry<Route.SuperUser>(swipeDismiss = swipeDismiss) { mainScreenEntry(it) }
-                            entry<Route.Module>(swipeDismiss = swipeDismiss) { mainScreenEntry(it) }
-                            entry<Route.Settings>(swipeDismiss = swipeDismiss) { mainScreenEntry(it) }
+                            } }
+                            entry<Route.Home>(swipeDismiss = swipeDismiss) { OpaqueProPage { mainScreenEntry(it) } }
+                            entry<Route.SuperUser>(swipeDismiss = swipeDismiss) { OpaqueProPage { mainScreenEntry(it) } }
+                            entry<Route.Module>(swipeDismiss = swipeDismiss) { OpaqueProPage { mainScreenEntry(it) } }
+                            entry<Route.Settings>(swipeDismiss = swipeDismiss) { OpaqueProPage { mainScreenEntry(it) } }
                         }
                     }
 
-                    var showSplash by remember { mutableStateOf(savedInstanceState == null) }
+                    var showSplash by remember { mutableStateOf(true) }
+                    val proBackdrop = if (isRuntimeShaderSupported()) rememberLayerBackdrop() else null
                     Box(Modifier.fillMaxSize()) {
-                    ProBackground()
+                    Box(Modifier.then(if (proBackdrop != null) Modifier.layerBackdrop(proBackdrop) else Modifier)) {
+                        ProBackground()
+                    }
+                    CompositionLocalProvider(LocalProBackdrop provides proBackdrop) {
                     when (uiMode) {
                         UiMode.Material -> androidx.compose.material3.Scaffold(
                             containerColor = androidx.compose.ui.graphics.Color.Transparent
@@ -319,7 +325,7 @@ class MainActivity : ComponentActivity() {
 
                         UiMode.Miuix -> {
                             val pageBackdrop = rememberBlurBackdrop(uiState.enableBlur)
-                            Scaffold {
+                            Scaffold(containerColor = androidx.compose.ui.graphics.Color.Transparent) {
                                 CompositionLocalProvider(LocalPageBackdrop provides pageBackdrop) {
                                     GlassModalFocusHost(activeDestination = navigator.current()) {
                                         IntentDispatcher(intentChannel = intentChannel)
@@ -333,8 +339,10 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                     }
-                    if (ProPrefs.snowEnabled(LocalContext.current)) Snowfall()
+                    ProPrefs.snowEnabled(LocalContext.current)
+                    if (ProPrefs.snowState.value) Snowfall()
                     if (showSplash) ProSplash { showSplash = false }
+                    }
                     }
                     SideEffect { contentReady = true }
                 }
@@ -531,7 +539,7 @@ fun MainScreen(
                     }
                 }
 
-                UiMode.Miuix -> Scaffold(popupHost = {}) { _ ->
+                UiMode.Miuix -> Scaffold(containerColor = androidx.compose.ui.graphics.Color.Transparent, popupHost = {}) { _ ->
                     if (glassRailState != null) {
                         NavigationRailMiuix(navigationBadge, glassRailState) { pagerContent(navBarBottomPadding) }
                     } else {
@@ -561,7 +569,7 @@ fun MainScreen(
                     pagerContent(innerPadding.calculateBottomPadding())
                 }
 
-                UiMode.Miuix -> Scaffold(bottomBar = bottomBar, popupHost = {}) { innerPadding ->
+                UiMode.Miuix -> Scaffold(containerColor = androidx.compose.ui.graphics.Color.Transparent, bottomBar = bottomBar, popupHost = {}) { innerPadding ->
                     pagerContent(innerPadding.calculateBottomPadding())
                 }
             }
